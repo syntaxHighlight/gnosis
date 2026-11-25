@@ -13,9 +13,9 @@ function safePath(p) {
   let current = path.parse(absolute).root;
   for (const segment of absolute.slice(current.length).split(path.sep).filter(Boolean)) {
     current = path.join(current, segment);
-    if (fs.existsSync(current) || (() => { try { return fs.lstatSync(current).isSymbolicLink(); } catch { return false; } })()) {
-      if (fs.lstatSync(current).isSymbolicLink()) fail(`禁止符号链接: ${current}`);
-    }
+    let stat;
+    try { stat = fs.lstatSync(current); } catch { continue; }
+    if (stat.isSymbolicLink()) fail(`禁止符号链接: ${current}`);
   }
   return absolute;
 }
@@ -42,6 +42,7 @@ function frontmatter(text, file) {
   if (!data || Array.isArray(data) || typeof data !== 'object') fail(`${file}: frontmatter 必须是映射`);
   return data;
 }
+const edgesOf = (d, kind) => kind === 'parent' ? (typeof d?.parent === 'string' ? [d.parent] : []) : (Array.isArray(d?.depends_on) ? d.depends_on : []);
 function validate(records) {
   const errors = [], byId = new Map();
   for (const { data: d, file } of records) {
@@ -57,7 +58,7 @@ function validate(records) {
     if (d.parent !== undefined && d.parent !== null && typeof d.parent !== 'string') err('parent 必须是字符串或 null');
   }
   for (const { data: d, file } of records) {
-    for (const id of [...(Array.isArray(d.depends_on) ? d.depends_on : []), ...(typeof d.parent === 'string' ? [d.parent] : [])]) {
+    for (const id of [...edgesOf(d, 'depends_on'), ...edgesOf(d, 'parent')]) {
       if (!byId.has(id)) errors.push(`${file}: 引用缺失 id ${id}`);
     }
   }
@@ -69,8 +70,7 @@ function validate(records) {
       if (visited.has(id)) return;
       visited.add(id); active.add(id);
       const d = byId.get(id)?.data;
-      const edges = kind === 'parent' ? (typeof d?.parent === 'string' ? [d.parent] : []) : (Array.isArray(d?.depends_on) ? d.depends_on : []);
-      for (const edge of edges) visit(edge, [...trail, id]);
+      for (const edge of edgesOf(d, kind)) visit(edge, [...trail, id]);
       active.delete(id);
     }
     for (const id of byId.keys()) visit(id, []);
@@ -78,7 +78,7 @@ function validate(records) {
   return errors;
 }
 function object(value) {
-  return value !== null && !Array.isArray(value) && typeof value === 'object' && [Object.prototype, null].includes(Object.getPrototypeOf(value));
+  return value !== null && !Array.isArray(value) && typeof value === 'object';
 }
 function fixedProjectPath(root, value, field, fixed) {
   if (value !== undefined && (typeof value !== 'string' || !value.trim() || path.isAbsolute(value) || path.win32.isAbsolute(value) || path.resolve(root, value) !== path.resolve(root, fixed))) fail(`${field} 路径固定为 ${fixed}；不支持配置覆盖，请明确确认后人工迁移现有文件`);
@@ -131,7 +131,8 @@ export function check(root, trackerOverride) {
     try { records.push({ data: frontmatter(fs.readFileSync(file, 'utf8'), file), file }); }
     catch (e) { errors.push(e.message); }
   }
-  return { ok: errors.length === 0 && validate(records).length === 0, count: records.length, errors: [...errors, ...validate(records)] };
+  errors.push(...validate(records));
+  return { ok: errors.length === 0, count: records.length, errors };
 }
 
 function main() {

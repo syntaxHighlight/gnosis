@@ -1,14 +1,15 @@
 {
   "name": "gnosis-skills",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "engines": {
     "node": ">=20"
   },
   "scripts": {
-    "build": "node scripts/sync-references.mjs",
-    "test": "npm --prefix skills/setup/setup-project test"
+    "build": "node scripts/build-skills.mjs",
+    "check": "node scripts/build-skills.mjs --check",
+    "test": "node scripts/build-skills.mjs --check"
   },
   "license": "MIT"
 }

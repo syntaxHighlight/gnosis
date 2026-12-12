@@ -14,7 +14,7 @@ description: 根据目标、当前阶段和缺失信息规划多阶段研发流�
 | 任务类型 | 典型链路 | 阶段切换信号 |
 | --- | --- | --- |
 | **模糊需求从 0 到 1** | `research` / `prototype` → `grill-me` → `to-spec` → `implement`（可配 `tdd`）→ `code-review` | 事实/选型明朗后进访谈；关键取舍收束后写规格；验收明确后实施 |
-| **原始反馈与外来 PR** | `triage` →（需澄清进 `grill-me` / `to-spec`，难复现进 `diagnosing-bugs`）→ `implement` → `code-review` | 分诊为 `ready-for-agent` 后直接进入规格或实现 |
+| **原始反馈与外来 PR** | `triage` →（需澄清进 `grill-me` / `to-spec`，难复现进 `diagnosing-bugs`）→ `implement` → `code-review` | `ready-for-agent` 仅表示内容就绪。开工前核对执行状态与依赖，受阻时先处理前置项 |
 | **设计改进与架构重构** | `code-review`（设计专项）或 `codebase-design` →（有未验证收益进 `prototype`）→ `to-spec` → `implement` | 方案和迁移路径获选定后形成规格或工单再实施 |
 | **复杂缺陷与性能退化** | `diagnosing-bugs` → `implement` / `tdd` → `code-review` | 根因经观测证实且有最小复现后进入修复与回归验证 |
 | **跨会话交接与工作区收尾** | `handoff`（交出/恢复）→ 继续原链路 → `clean-workspace` / `maintain-docs` / `present-report` | 现场核实无误后继续推进；交付后按需整理或出报告 |

@@ -1,0 +1,21 @@
+#!/bin/sh
+set -eu
+
+# Build the staged snapshot, including only edits selected for this commit.
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+git checkout-index --all --prefix="$tmp/before/"
+cp -R "$tmp/before" "$tmp/after"
+node "$tmp/after/scripts/build-skills.mjs"
+node "$tmp/after/scripts/build-skills.mjs" --check
+
+# Apply only generated changes. Refuse collisions with local edits.
+if (cd "$tmp" && git diff --no-index --binary --no-renames --no-prefix before after > changes.patch); then
+  exit 0
+else
+  [ "$?" -eq 1 ] || exit 1
+fi
+git apply --index -p1 "$tmp/changes.patch" || {
+  echo '生成文件与工作区冲突，请先核对暂存和未暂存的改动。' >&2
+  exit 1
+}

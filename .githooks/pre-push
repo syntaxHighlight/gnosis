@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+
+# Validate the actual main tip, independent of the working tree.
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+while read -r local_ref oid remote_ref remote_oid; do
+  [ "$remote_ref" = refs/heads/main ] || continue
+  [ "$local_ref" != '(delete)' ] || continue
+  export GIT_INDEX_FILE="$tmp/index"
+  git read-tree "$oid"
+  git checkout-index --all --prefix="$tmp/tree/"
+  node "$tmp/tree/scripts/build-skills.mjs" --check
+done

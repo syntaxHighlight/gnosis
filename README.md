@@ -35,12 +35,19 @@ npx skills add syntaxHighlight/gnosis --skill clean-workspace present-report --a
 - `shared/partials/`：高频必经短规则，通过 `<!-- @include: partials/<name>.md -->` 在构建期**原地内联**进目标 `SKILL.md` 与参考文档，避免模型运行时反复多跳读取。
 - `shared/references/`：低频分支深度规范，按引用关系复制到各技能包内 `references/`，并自动清理不再引用的旧副本。
 
-修改 `shared/` 或技能后运行构建与全库静态检查（同步一致性、断链、孤儿副本、frontmatter 命名、禁用技能内外链与跨技能文件硬耦合、索引完整性）：
+首次克隆后在仓库根目录启用 Git 钩子（需要 Node.js 20 或更高版本）。如果已有自定义钩子，请先合并现有配置。
 
 ```sh
-npm run build
-npm test
+git config --local core.hooksPath .githooks
 ```
+
+日常只需暂存要提交的源码并正常提交。
+
+- 提交前，钩子在临时目录中构建并校验暂存快照，将生成差异加入同一次提交。生成目标有未暂存改动时会中止，请核对后重试。
+- 推送到 `main` 前，钩子校验即将推送的版本。校验失败时，修复后重新提交。
+- GitHub Actions 对推送和拉取请求运行 `Gnosis skill integrity`。要在远端阻止不合格的合并，请将这项检查设为 `main` 的必需检查并限制绕过。
+
+手动生成用 `npm run build`，只校验用 `npm run check`。
 
 职责划分与验收场景见 [设计说明](docs/design.md)。
 

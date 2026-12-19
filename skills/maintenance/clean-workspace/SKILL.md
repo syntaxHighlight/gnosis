@@ -1,6 +1,7 @@
 ---
 name: clean-workspace
 description: 在用户指定范围内整理工作区：清理无用文件和运行产物、将未提交修改按意图分组提交，或整理已有提交历史（如 squash、重排与改写提交信息）。按请求选择操作，保留有效记录和他人改动；不扩展为代码重构、推送或发布。
+disable-model-invocation: true
 ---
 
 # 整理工作区与提交历史

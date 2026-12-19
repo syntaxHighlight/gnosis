@@ -1,6 +1,7 @@
 ---
 name: grill-me
 description: 通过结构化追问厘清方案、暴露隐藏假设并收束关键取舍；用户要求将讨论成果沉淀进项目文档时，同步维护术语表（GLOSSARY.md）与架构决策（docs/adr/）。
+disable-model-invocation: true
 ---
 
 # 深度访谈

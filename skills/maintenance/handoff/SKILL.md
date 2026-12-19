@@ -1,6 +1,7 @@
 ---
 name: handoff
 description: 在更换模型、跨会话交接、中断或崩溃后交出或接手工作：整理可核实的交接材料，或从交接与现场重建上下文并安全继续。
+disable-model-invocation: true
 ---
 
 # 交接与现场恢复

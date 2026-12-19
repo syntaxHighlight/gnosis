@@ -1,6 +1,7 @@
 ---
 name: improve-skills
 description: 根据实际使用问题改进技能的触发、边界、指令与配套资源，并用行为对照检查效果。用于技能本身的维护，不借机修改业务实现。
+disable-model-invocation: true
 ---
 
 # 改进技能

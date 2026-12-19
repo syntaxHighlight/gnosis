@@ -1,6 +1,7 @@
 ---
 name: setup-project
 description: 为项目建立统一 Gnosis 约定（产物位置、项目规则与 `.gnosis/project.json`），并核对项目配置与本地工单结构；用于接入新项目或检查配置与 `issues/`。
+disable-model-invocation: true
 ---
 
 # 项目接入

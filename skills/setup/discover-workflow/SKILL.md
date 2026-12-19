@@ -1,6 +1,7 @@
 ---
 name: discover-workflow
 description: 根据目标、当前阶段和缺失信息规划多阶段研发流程并推荐下一步技能；用于任务模糊、需要组合多个技能推进或不确定该进入哪个阶段时。
+disable-model-invocation: true
 ---
 
 # 流程发现与阶段编排

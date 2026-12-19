@@ -1,6 +1,7 @@
 ---
 name: present-report
 description: 把已有调查、验证或比较结果整理为可阅读的报告，按需要加入图表与交互。用于用户明确需要报告的交付，不把普通答复自动保存为文件。
+disable-model-invocation: true
 ---
 
 # 呈现报告

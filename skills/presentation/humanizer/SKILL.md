@@ -1,6 +1,7 @@
 ---
 name: humanizer
 description: 在保留事实、语气与表达目的的前提下改写生硬、模板化或有明显机器腔的文字。用于润色正文；不依据文风断定作者身份。
+disable-model-invocation: true
 ---
 
 # 自然地改写文字

@@ -84,10 +84,10 @@ description: 将已有对话、设计或资料综合为可验收规格，并在�
 ## 3. 交付与完成标准
 
 <!-- @include: partials/gnosis-paths.md -->
-Gnosis 统一产物路径固定为：本地任务 `issues/`、规格 `specs/`、报告 `reports/`、术语表 `GLOSSARY.md`、架构决策 `docs/adr/`，不通过配置覆盖。已有项目文件不自动移动，迁移须先核对路径与引用并经用户确认；迁移前沿用现存入口，远程 tracker 继续可用。
+Gnosis 统一产物路径固定为：长期知识 `GLOSSARY.md`、`docs/adr/`（默认入库）；工作产物 `issues/`、`specs/`、`reports/` 与会话/临时目录 `.gnosis/handoffs/`、`.gnosis/tmp/`（均默认留本地，不通过配置覆盖路径）。已有项目文件不自动移动，迁移须先核对路径与引用并经用户确认；迁移前沿用现存入口，远程 tracker 继续可用。
 <!-- @end -->
 
-按 [tracker 约定](references/tracker.md) 先将规格及所需任务草稿保存到本地 `specs/` 和 `issues/`（远程 tracker 也先存本地草稿），日常路径细节自行补全，仅目的地有实质歧义时询问。直接拆分已确认规格时保留其确认状态，不因生成任务草稿将其降级。
+按 [tracker 约定](references/tracker.md) 先将规格及所需任务草稿保存到本地 `specs/` 和 `issues/`（远程 tracker 也先存本地草稿，且草稿留本地不入库；其余遵循项目 Git 跟踪/忽略约定，写入本身不触发提交）。日常路径细节自行补全，仅目的地有实质歧义时询问。直接拆分已确认规格时保留其确认状态，不因生成任务草稿将其降级。
 
 <!-- @include: partials/delivery-authority.md -->
 写入范围外文件、提交、推送、改写历史、创建或合并 PR、发布及关闭外部记录，均须处于用户请求或有效项目规则的授权范围内；配置与建议本身不授予权限。勾选完成项或关闭记录须有对应验证证据，未验证、受阻或待用户决定的事项保持开放并如实说明。

@@ -25,7 +25,7 @@ npx skills add syntaxHighlight/gnosis --skill clean-workspace present-report --a
 | [维护与收尾](skills/maintenance/) | `maintain-tasks`、`handoff`、`clean-workspace`、`maintain-docs`、`improve-skills` |
 | [表达与呈现](skills/presentation/) | `present-report`、`humanizer` |
 
-- `setup-project` 建立统一的 Gnosis 项目约定与规则入口：本地任务固定在 `issues/`，规格在 `specs/`，报告在 `reports/`，术语表为 `GLOSSARY.md`，ADR 在 `docs/adr/`；已有项目与远程 tracker 可沿用原入口。
+- `setup-project` 建立统一的 Gnosis 项目约定、规则入口与忽略边界：长期知识 `GLOSSARY.md`、`docs/adr/` 默认入库；工作产物 `issues/`、`specs/`、`reports/` 与会话/临时目录 `.gnosis/handoffs/`、`.gnosis/tmp/` 默认留本地（按协作场景写入 `.gitignore` 或 `.git/info/exclude`）；已有项目与远程 tracker 可沿用原入口。
 - `discover-workflow` 按目标、阶段与缺失信息编排多阶段研发链路并推荐下一步技能。
 
 ## 开发与校验

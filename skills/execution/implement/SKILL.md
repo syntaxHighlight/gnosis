@@ -33,6 +33,7 @@ description: 实现功能、修复缺陷或交付一组工作，按实际复杂�
 
 提交权限服从用户请求与当前生效的 Git 规则（`.gnosis/project.json` 中的 `git.mode` 仅表达项目偏好，不授予权限）：
 - **仅在已获提交授权时提交**，且只暂存本次修改（与既有改动同文件重叠时按 hunk 暂存，无法拆开则说明原因并不提交）。
+- **排除本地过程产物**：提交前核对 [产物约定](references/artifacts.md) 中的忽略边界——`.gnosis/handoffs/`、`.gnosis/tmp/`、`reports/` 与远程 tracker 草稿默认不纳入提交；既未追踪又未忽略的 `specs/`、本地 `issues/` 与 `.gnosis/project.json` 不顺手暂存，提交前先集中确认是否入库或加入 `.gitignore` / `.git/info/exclude`。
 - 授权粒度默认：有工单时每张工单验证通过后单独提交；只有 spec 时整份 spec 一个提交；用户明确要求不提交时遵从。
 
 ## 2. 实施与验证

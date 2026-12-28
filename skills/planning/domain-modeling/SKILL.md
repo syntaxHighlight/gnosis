@@ -8,7 +8,7 @@ description: 澄清领域概念及关系，维护项目术语表（GLOSSARY.md�
 让需求、讨论和代码谈论同一个概念。仅查阅术语无需启动建模，本技能用于概念边界或持久化领域记录确实需要澄清与变更时。
 
 <!-- @include: partials/gnosis-paths.md -->
-Gnosis 统一产物路径固定为：本地任务 `issues/`、规格 `specs/`、报告 `reports/`、术语表 `GLOSSARY.md`、架构决策 `docs/adr/`，不通过配置覆盖。已有项目文件不自动移动，迁移须先核对路径与引用并经用户确认；迁移前沿用现存入口，远程 tracker 继续可用。
+Gnosis 统一产物路径固定为：长期知识 `GLOSSARY.md`、`docs/adr/`（默认入库）；工作产物 `issues/`、`specs/`、`reports/` 与会话/临时目录 `.gnosis/handoffs/`、`.gnosis/tmp/`（均默认留本地，不通过配置覆盖路径）。已有项目文件不自动移动，迁移须先核对路径与引用并经用户确认；迁移前沿用现存入口，远程 tracker 继续可用。
 <!-- @end -->
 
 先读取项目说明、现有术语表、上下文划分与相关 ADR。

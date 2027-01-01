@@ -16,9 +16,12 @@ disable-model-invocation: true
 | --- | --- | --- |
 | **模糊需求从 0 到 1** | `research` / `prototype` → `grill-me` → `to-spec` → `implement`（可配 `tdd`）→ `code-review` | 事实/选型明朗后进访谈；关键取舍收束后写规格；验收明确后实施 |
 | **原始反馈与外来 PR** | `triage` →（需澄清进 `grill-me` / `to-spec`，难复现进 `diagnosing-bugs`）→ `implement` → `code-review` | `ready-for-agent` 仅表示内容就绪。开工前核对执行状态与依赖，受阻时先处理前置项 |
-| **设计改进与架构重构** | `code-review`（设计专项）或 `codebase-design` →（有未验证收益进 `prototype`）→ `to-spec` → `implement` | 方案和迁移路径获选定后形成规格或工单再实施 |
+| **重构与代码精简** | `refactor`（按需结合 `code-review` 设计专项或 `codebase-design`） | 按维护负担选定范围和方案，实施后复核行为与复杂度 |
+| **主动性能优化** | `optimize`（按需用 `prototype` 比较候选） | 基线与目标明确后选择改法，按原负载复测收益与代价 |
 | **复杂缺陷与性能退化** | `diagnosing-bugs` → `implement` / `tdd` → `code-review` | 根因经观测证实且有最小复现后进入修复与回归验证 |
 | **跨会话交接与工作区收尾** | `handoff`（交出/恢复）→ 继续原链路 → `clean-workspace` / `maintain-docs` / `present-report` | 现场核实无误后继续推进；交付后按需整理或出报告 |
+
+系统性重构和优化可在方案选定后用 `to-spec` 整理规格与任务，按授权发布并用 `implement` 实施。局部改进可直接验证，已有明确规格可直接进入实施。
 
 ## 2. 单点需求快速路由
 
@@ -36,6 +39,8 @@ disable-model-invocation: true
 | 以红—绿—重构测试先行推进实现 | `tdd` |
 | 定位难复现异常、失败或性能退化的根因 | `diagnosing-bugs` |
 | 审查 PR/分支/工作区变更，或做指定代码设计专项审查 | `code-review` |
+| 保持行为并精简现有代码、降低维护成本 | `refactor` |
+| 改善现有系统的延迟、吞吐或资源占用并实测收益 | `optimize` |
 | 建单、合并、排序或校正任务状态与依赖 | `maintain-tasks` |
 | 跨会话/换模型交出工作，或在中断崩溃后核实现场恢复 | `handoff` |
 | 清理无用文件、按意图分组提交，或 squash/重排提交历史 | `clean-workspace` |

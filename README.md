@@ -1,6 +1,6 @@
 # Gnosis skills
 
-Gnosis 是我基于开源与闭源技能做的个人定制工程技能库，按日常软件开发流程整理为 **5 类 20 个技能**。所有技能均**零运行时依赖、无跨技能硬依赖**，可按需单独安装或自由组合。
+Gnosis 是我基于开源与闭源技能做的个人定制工程技能库，按日常软件开发流程整理为 **5 类 22 个技能**。所有技能均**零运行时依赖、无跨技能硬依赖**，可按需单独安装或自由组合。
 
 灵感与来源参考：
 - [mattpocock/skills](https://github.com/mattpocock/skills)
@@ -15,13 +15,13 @@ npx skills add syntaxHighlight/gnosis --list
 npx skills add syntaxHighlight/gnosis --skill clean-workspace present-report --agent codex
 ```
 
-## 技能（20 个）
+## 技能（22 个）
 
 | 分类 | 技能 |
 | --- | --- |
 | [项目接入](skills/setup/) | `setup-project`、`discover-workflow` |
 | [规划与设计](skills/planning/) | `triage`、`grill-me`、`domain-modeling`、`research`、`prototype`、`codebase-design`、`to-spec` |
-| [执行与审查](skills/execution/) | `implement`、`tdd`、`diagnosing-bugs`、`code-review` |
+| [执行与审查](skills/execution/) | `implement`、`tdd`、`diagnosing-bugs`、`code-review`、`refactor`、`optimize` |
 | [维护与收尾](skills/maintenance/) | `maintain-tasks`、`handoff`、`clean-workspace`、`maintain-docs`、`improve-skills` |
 | [表达与呈现](skills/presentation/) | `present-report`、`humanizer` |
 
